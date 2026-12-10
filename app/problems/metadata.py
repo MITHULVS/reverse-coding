@@ -4,8 +4,16 @@ from app.schemas.response import ProblemInfo
 
 ARRAY = "Line 1: N. Line 2: N space-separated integers."
 BOUNDS = ["1 <= N <= 10000", "-10^9 <= element <= 10^9"]
+
 STRING = "One line of text (spaces count as characters)."
 LENGTH = ["1 <= length <= 10000", "Printable characters, not only spaces"]
+
+LOWERCASE_STRING = [
+    "1 <= length <= 10000",
+    "Only lowercase English letters (a-z) are allowed",
+    "Uppercase letters, digits, spaces and special characters are not allowed",
+]
+
 ONE_INT = "A single integer."
 
 
@@ -64,33 +72,67 @@ METADATA = [
     ]),
 
     # Question 8 - String Compression
-    _p(8, STRING, "The compressed string.", LENGTH, [
-        {"input": "aaabbccccd", "output": "a3b2c4d1"},
-        {"input": "abc", "output": "a1b1c1"},
-    ]),
+    _p(
+        8,
+        "One line containing a string of lowercase English letters.",
+        "The compressed string.",
+        LOWERCASE_STRING,
+        [
+            {"input": "aaabbccccd", "output": "a3b2c4d1"},
+            {"input": "abc", "output": "a1b1c1"},
+        ],
+    ),
 
     # Question 9 - Product of Array Except Self
-    _p(9, ARRAY, "N space-separated integers.",
-       ["1 <= N <= 200", "-1000 <= element <= 1000"], [
-        {"input": "4\n1 2 3 4", "output": "24 12 8 6"},
-        {"input": "3\n2 3 4", "output": "12 8 6"},
-    ]),
+    _p(
+        9,
+        ARRAY,
+        "N space-separated integers.",
+        [
+            "1 <= N <= 200",
+            "-1000 <= element <= 1000",
+            "Division is not allowed",
+        ],
+        [
+            {"input": "4\n1 2 3 4", "output": "24 12 8 6"},
+            {"input": "3\n2 3 4", "output": "12 8 6"},
+        ],
+    ),
 
     # Question 10 - Pascal's Triangle
-    _p(10, ONE_INT, "First N rows of Pascal's Triangle, one row per line.",
-       ["1 <= N <= 100"], [
-           {"input": "5", "output": "1\n1 1\n1 2 1\n1 3 3 1\n1 4 6 4 1"},
-           {"input": "4", "output": "1\n1 1\n1 2 1\n1 3 3 1"},
-       ]),
+    _p(
+        10,
+        ONE_INT,
+        "First N rows of Pascal's Triangle, one row per line.",
+        ["1 <= N <= 100"],
+        [
+            {
+                "input": "5",
+                "output": "1\n1 1\n1 2 1\n1 3 3 1\n1 4 6 4 1",
+            },
+            {
+                "input": "4",
+                "output": "1\n1 1\n1 2 1\n1 3 3 1",
+            },
+        ],
+    ),
 
     # Question 11 - First and Last Occurrence
-    _p(11, "Line 1: N target. Line 2: N integers.",
-       "Two integers: first and last index, or -1 -1.",
-       BOUNDS + ["Array can be sorted or unsorted",
-                 "Target and array elements must be integers"], [
-           {"input": "5 2\n1 2 2 2 3", "output": "1 3"},
-           {"input": "5 -7\n1 2 3 4 5", "output": "-1 -1"},
-       ]),
+    _p(
+        11,
+        "Line 1: N target. Line 2: N integers.",
+        "Two integers: first and last index, or -1 -1.",
+        BOUNDS + [
+            "Array can be sorted or unsorted",
+            "-10^9 <= target <= 10^9",
+            "Only integers are allowed",
+        ],
+        [
+            {"input": "5 2\n1 2 2 2 3", "output": "1 3"},
+            {"input": "5 4\n1 4 3 5 6", "output": "1 1"},
+            {"input": "5 -7\n1 2 3 4 5", "output": "-1 -1"},
+        ],
+    ),
 
     # Question 12 - Factorial of a Number
     _p(12, ONE_INT, "One integer.", ["0 <= N <= 1000"], [
@@ -105,16 +147,23 @@ METADATA = [
     ]),
 
     # Question 14 - Diagonal Matrix Traversal
-    _p(14, "Line 1: N. Then N rows of N integers.",
-       "One diagonal per line.",
-       ["1 <= N <= 100", "-10^9 <= element <= 10^9"], [
-        {
-            "input": "3\n1 2 3\n4 5 6\n7 8 9",
-            "output": "3\n2 6\n1 5 9\n4 8\n7",
-        },
-        {
-            "input": "2\n1 2\n3 4",
-            "output": "2\n1 4\n3",
-        },
-    ]),
+    _p(
+        14,
+        "Line 1: N. Then N rows of N integers.",
+        "One diagonal per line.",
+        [
+            "1 <= N <= 100",
+            "-10^9 <= element <= 10^9",
+        ],
+        [
+            {
+                "input": "3\n1 2 3\n4 5 6\n7 8 9",
+                "output": "3\n2 6\n1 5 9\n4 8\n7",
+            },
+            {
+                "input": "2\n1 2\n3 4",
+                "output": "2\n1 4\n3",
+            },
+        ],
+    ),
 ]
