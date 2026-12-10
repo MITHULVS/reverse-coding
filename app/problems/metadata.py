@@ -39,10 +39,10 @@ METADATA = [
         {"input": "5\n8 2 5 1 9", "output": "5"},
     ]),
 
-    # Question 4 - Fibonacci Sum
-    _p(4, ONE_INT, "One integer.", ["1 <= N <= 1000"], [
-        {"input": "5", "output": "7"},
-        {"input": "6", "output": "12"},
+    # Question 4 - Nth Fibonacci
+    _p(4, ONE_INT, "One integer.", ["0 <= N <= 1000"], [
+        {"input": "5", "output": "5"},
+        {"input": "10", "output": "55"},
     ]),
 
     # Question 5 - Reverse and Add
@@ -76,20 +76,21 @@ METADATA = [
         {"input": "3\n2 3 4", "output": "12 8 6"},
     ]),
 
-    # Question 10 - Maximum Sum of K Consecutive Elements
-    _p(10, "Line 1: N K. Line 2: N integers.",
-       "One integer.", BOUNDS + ["1 <= K <= N"], [
-        {"input": "5 2\n1 4 2 9 3", "output": "12"},
-        {"input": "6 3\n2 1 5 1 3 2", "output": "9"},
-    ]),
+    # Question 10 - Pascal's Triangle
+    _p(10, ONE_INT, "First N rows of Pascal's Triangle, one row per line.",
+       ["1 <= N <= 100"], [
+           {"input": "5", "output": "1\n1 1\n1 2 1\n1 3 3 1\n1 4 6 4 1"},
+           {"input": "4", "output": "1\n1 1\n1 2 1\n1 3 3 1"},
+       ]),
 
     # Question 11 - First and Last Occurrence
-    _p(11, "Line 1: N target. Line 2: N sorted integers.",
-       "Two integers, or -1 -1.",
-       BOUNDS + ["Array is sorted ascending"], [
-        {"input": "5 2\n1 2 2 2 3", "output": "1 3"},
-        {"input": "5 5\n1 2 2 2 3", "output": "-1 -1"},
-    ]),
+    _p(11, "Line 1: N target. Line 2: N integers.",
+       "Two integers: first and last index, or -1 -1.",
+       BOUNDS + ["Array can be sorted or unsorted",
+                 "Target and array elements must be integers"], [
+           {"input": "5 2\n1 2 2 2 3", "output": "1 3"},
+           {"input": "5 -7\n1 2 3 4 5", "output": "-1 -1"},
+       ]),
 
     # Question 12 - Factorial of a Number
     _p(12, ONE_INT, "One integer.", ["0 <= N <= 1000"], [

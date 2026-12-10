@@ -1,17 +1,23 @@
-"""Maximum Sum of K Consecutive Elements: sliding window."""
-from app.validators.parser import parse_array
-from app.validators.validation import check_range
+"""Pascal's Triangle."""
+
+from app.validators.parser import parse_int
 
 
-def solve(values: list[int], k: int) -> int:
-    window = best = sum(values[:k])
-    for incoming, outgoing in zip(values[k:], values):
-        window += incoming - outgoing
-        best = max(best, window)
-    return best
+def solve(n: int) -> str:
+    triangle = []
+    previous = []
+
+    for _ in range(n):
+        current = [1] * (len(previous) + 1)
+
+        for j in range(1, len(current) - 1):
+            current[j] = previous[j - 1] + previous[j]
+
+        triangle.append(" ".join(map(str, current)))
+        previous = current
+
+    return "\n".join(triangle)
 
 
 def run(text: str) -> str:
-    (k,), values = parse_array(text, extra=1)
-    check_range(k, 1, len(values), "K")
-    return str(solve(values, k))
+    return solve(parse_int(text, 1, 100))
