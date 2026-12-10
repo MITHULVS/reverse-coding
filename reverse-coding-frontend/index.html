@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b0b0f">
+  <title>Reverse Coding Championship</title>
+
+  <link rel="icon" type="image/png" href="image/logo.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&family=JetBrains+Mono:wght@400;600&display=swap"
+    rel="stylesheet"
+  >
+</head>
+
+<body>
+  <main id="gate">
+
+    <h1>Reverse<br>Coding<br>Championship</h1>
+
+    <form id="gate-form">
+      <label for="passkey">Passkey</label>
+
+      <div class="row">
+        <input
+          id="passkey"
+          name="passkey"
+          type="password"
+          autocomplete="off"
+          required
+        >
+        <button type="submit">Enter</button>
+      </div>
+
+      <p id="gate-error" role="alert" aria-live="polite"></p>
+    </form>
+
+    <small>Computer Science Department</small>
+  </main>
+
+  <div id="app" hidden>
+    <header>
+      <div class="brand">
+        <strong>Reverse Coding Championship</strong>
+      </div>
+      <span>Computer Science Department</span>
+    </header>
+
+    <div class="layout">
+      <nav id="list" aria-label="Questions"></nav>
+
+      <section id="statement" aria-labelledby="title">
+        <h2 id="title">Loading questions…</h2>
+        <div id="details"></div>
+        <button id="retry" type="button" hidden>Try again</button>
+      </section>
+
+      <section id="console" aria-label="Code input and output">
+        <label for="input">Your input</label>
+
+        <textarea
+          id="input"
+          rows="8"
+          spellcheck="false"
+          placeholder="Enter your test input..."
+        ></textarea>
+
+        <div class="row">
+          <button id="run" type="button" disabled>Run</button>
+          <span id="meta">Ctrl + Enter also runs</span>
+        </div>
+
+        <pre id="output" aria-live="polite">Output appears here.</pre>
+      </section>
+    </div>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

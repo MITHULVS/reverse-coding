@@ -1,0 +1,316 @@
+
+:root {
+  --ink: #0f172a;
+  --blue: #1d4ed8;
+  --sky: #38bdf8;
+  --royal: #0c2d94;
+  --line: #e2e8f0;
+  --surface: #f1f5f9;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  margin: 0;
+  font: 15px/1.6 'Plus Jakarta Sans', system-ui, sans-serif;
+  color: var(--ink);
+  background: #fff;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+button {
+  padding: 10px 22px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--blue);
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+}
+
+button:hover:not(:disabled) {
+  background: var(--royal);
+}
+
+button:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+:focus-visible {
+  outline: 3px solid var(--sky);
+  outline-offset: 2px;
+}
+
+pre,
+textarea {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 14px;
+}
+
+.row {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+/* Passkey screen */
+
+#gate {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 32px max(24px, 12vw);
+  background:
+    var(--royal)
+    radial-gradient(#ffffff22 1px, transparent 1px)
+    0 0 / 22px 22px;
+  color: #fff;
+}
+
+#gate h1 {
+  margin: 0;
+  font-size: clamp(2.4rem, 8vw, 5rem);
+  font-weight: 800;
+  line-height: 1.05;
+  text-transform: uppercase;
+}
+
+#gate form {
+  width: min(100%, 400px);
+  margin: 12px 0 32px;
+}
+
+#gate input {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 8px;
+}
+
+#gate button {
+  background: var(--sky);
+  color: var(--ink);
+}
+
+#gate button:hover {
+  background: #7dd3fc;
+}
+
+#gate-error {
+  min-height: 1.6em;
+  color: #fecaca;
+}
+
+#gate small {
+  opacity: 0.8;
+}
+
+/* Main application */
+
+header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 16px 24px;
+  border-bottom: 1px solid var(--line);
+}
+
+header strong {
+  color: var(--blue);
+  font-size: 18px;
+}
+
+header span {
+  color: #64748b;
+  font-size: 13px;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 90px minmax(0, 1fr) minmax(0, 1fr);
+  min-height: calc(100vh - 62px);
+}
+
+.layout > * {
+  min-width: 0;
+  padding: 20px;
+  overflow: auto;
+}
+
+nav {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  border-right: 1px solid var(--line);
+}
+
+nav button {
+  flex-shrink: 0;
+  padding: 8px 12px;
+  background: #eff6ff;
+  color: var(--blue);
+}
+
+nav button[aria-current="true"] {
+  background: var(--blue);
+  color: #fff;
+}
+
+h2 {
+  margin-top: 0;
+}
+
+h3 {
+  margin: 20px 0 4px;
+  font-size: 15px;
+}
+
+h4 {
+  margin: 8px 0 4px;
+  font-size: 13px;
+  font-weight: 400;
+}
+
+p,
+ul {
+  margin: 0;
+}
+
+ul {
+  padding-left: 20px;
+}
+
+pre {
+  margin: 0;
+  padding: 12px;
+  overflow: auto;
+  border-radius: 8px;
+  background: var(--surface);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* Input and output console */
+
+#console {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  border-left: 1px solid var(--line);
+}
+
+#console label {
+  font-weight: 600;
+}
+
+textarea {
+  width: 100%;
+  min-height: 160px;
+  flex-shrink: 0;
+  padding: 12px;
+  border: 1px solid #94a3b8;
+  border-radius: 8px;
+  resize: vertical;
+}
+
+textarea:focus {
+  border-color: var(--blue);
+}
+
+#output {
+  flex: 1;
+  min-height: 180px;
+  background: var(--ink);
+  color: #e0f2fe;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+#output.error {
+  color: #fca5a5;
+}
+
+#meta {
+  color: #64748b;
+  font-size: 12px;
+}
+
+/* Tablet and mobile */
+
+@media (max-width: 760px) {
+  header {
+    padding: 14px 16px;
+  }
+
+  .layout {
+    display: flex;
+    flex-direction: column;
+    min-height: auto;
+  }
+
+  .layout > * {
+    overflow: visible;
+    padding: 16px;
+  }
+
+  nav {
+    flex-direction: row;
+    overflow-x: auto;
+    border: 0;
+    border-bottom: 1px solid var(--line);
+    padding: 12px;
+  }
+
+  nav button {
+    min-width: 52px;
+  }
+
+  #console {
+    border: 0;
+    border-top: 1px solid var(--line);
+  }
+
+  #output {
+    min-height: 180px;
+  }
+}
+
+@media (max-width: 420px) {
+  #gate {
+    padding: 24px;
+  }
+
+  #gate h1 {
+    font-size: 2.4rem;
+  }
+
+  .row {
+    gap: 8px;
+  }
+
+  #gate button {
+    padding: 10px 14px;
+  }
+}
