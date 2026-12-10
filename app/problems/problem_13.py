@@ -1,4 +1,5 @@
 """Sum of Array Elements."""
+
 from app.validators.parser import parse_array
 
 
