@@ -3,78 +3,300 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#0b0b0f">
-  <title>Reverse Coding Championship</title>
+  <meta name="theme-color" content="#1d4ed8">
+  <title>Reverse Coding Championship 2027 | ACM &amp; CoderClub</title>
 
   <link rel="icon" type="image/png" href="image/logo.png">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&family=JetBrains+Mono:wght@400;600&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
     rel="stylesheet"
   >
 </head>
 
 <body>
+  <!-- Passkey Gate -->
   <main id="gate">
+    <div class="gate-shell">
+      <section class="gate-hero">
+        <div class="gate-badges">
+          <span class="edition-pill">2027 EDITION</span>
+          <span class="organizer-pill">
+            <!-- ACM Emblem -->
+            <svg class="org-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 2L22 12L12 22L2 12L12 2Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+              <circle cx="12" cy="12" r="3" fill="currentColor"/>
+            </svg>
+            ACM
+          </span>
+          <span class="organizer-pill">
+            <!-- CoderClub Emblem -->
+            <svg class="org-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M8 7L3 12L8 17M16 7L21 12L16 17M14 5L10 19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            CoderClub
+          </span>
+        </div>
 
-    <h1>Reverse<br>Coding<br>Championship</h1>
+        <h1>Reverse Coding<br>Championship <span class="year-accent">2027</span></h1>
 
-    <form id="gate-form">
-      <label for="passkey">Passkey</label>
+        <p class="gate-lead">
+          Probe the black-box oracle with custom test inputs, analyze output patterns,
+          and reverse-engineer the exact hidden algorithm.
+        </p>
 
-      <div class="row">
-        <input
-          id="passkey"
-          name="passkey"
-          type="password"
-          autocomplete="off"
-          required
-        >
-        <button type="submit">Enter</button>
-      </div>
+        <div class="gate-steps" aria-label="How reverse coding works">
+          <div class="step-card">
+            <span class="step-num">01</span>
+            <div>
+              <strong>Inspect</strong>
+              <span>Review input format, bounds &amp; sample pairs</span>
+            </div>
+          </div>
+          <div class="step-card">
+            <span class="step-num">02</span>
+            <div>
+              <strong>Probe Oracle</strong>
+              <span>Run custom inputs and compare live outputs</span>
+            </div>
+          </div>
+          <div class="step-card">
+            <span class="step-num">03</span>
+            <div>
+              <strong>Deduce Logic</strong>
+              <span>Spot the pattern &amp; build your solution</span>
+            </div>
+          </div>
+        </div>
+      </section>
 
-      <p id="gate-error" role="alert" aria-live="polite"></p>
-    </form>
+      <section class="gate-card" aria-label="Contest access">
+        <div class="gate-card-head">
+          <div class="crest-wrap">
+            <img src="image/logo.png" alt="Reverse Coding Championship 2027 crest" class="crest-img">
+          </div>
+          <div>
+            <span class="card-kicker">CONTEST ORACLE ACCESS</span>
+            <h2>Enter Arena</h2>
+          </div>
+        </div>
 
-    <small>Computer Science Department</small>
+        <form id="gate-form" novalidate>
+          <label for="passkey">Contest Passkey</label>
+
+          <div class="passkey-field">
+            <input
+              id="passkey"
+              name="passkey"
+              type="password"
+              autocomplete="off"
+              placeholder="Enter passkey provided by organizers"
+              required
+            >
+            <button
+              id="toggle-passkey"
+              type="button"
+              class="icon-btn"
+              aria-label="Show passkey"
+              aria-pressed="false"
+              title="Show or hide passkey"
+            >
+              <svg class="eye-open" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                <path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/>
+              </svg>
+              <svg class="eye-closed" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" hidden>
+                <path d="M17.94 17.94A10.94 10.94 0 0 1 12 19.5C5.5 19.5 2 12 2 12a18.5 18.5 0 0 1 5.06-5.94M9.9 4.24A10.6 10.6 0 0 1 12 4.5c6.5 0 10 7.5 10 7.5a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24M3 3l18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+          </div>
+
+          <button type="submit" class="btn-primary gate-submit">
+            <span>Unlock Championship</span>
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+              <path d="M5 12h14M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+
+          <p id="gate-error" role="alert" aria-live="polite"></p>
+        </form>
+
+        <div class="gate-card-foot">
+          <span>Organized by <strong>ACM</strong> &amp; <strong>CoderClub</strong></span>
+          <span>Dept. of Computer Science</span>
+        </div>
+      </section>
+    </div>
   </main>
 
+  <!-- Main Workspace -->
   <div id="app" hidden>
-    <header>
+    <header class="topbar">
       <div class="brand">
-        <strong>Reverse Coding Championship</strong>
+        <div class="brand-logo">
+          <img src="image/logo.png" alt="RCC 2027 logo">
+        </div>
+        <div class="brand-text">
+          <div class="brand-title-row">
+            <strong>Reverse Coding Championship</strong>
+            <span class="year-badge">2027</span>
+          </div>
+          <span class="brand-sub">Organized by <strong>ACM</strong> &amp; <strong>CoderClub</strong></span>
+        </div>
       </div>
-      <span>Computer Science Department</span>
+
+      <div class="topbar-actions">
+        <div id="health-badge" class="status-pill checking" title="Oracle server connection status">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="health-text">Checking Oracle…</span>
+        </div>
+
+        <div id="progress-badge" class="metric-pill" title="Problems probed in this session">
+          <span id="progress-text">0 / 0 Probed</span>
+        </div>
+
+        <button id="help-btn" type="button" class="btn-ghost" title="Contest rules and shortcuts">
+          Guide
+        </button>
+
+        <button id="lock-btn" type="button" class="btn-ghost" title="Lock session and return to passkey gate">
+          Lock
+        </button>
+      </div>
     </header>
 
     <div class="layout">
-      <nav id="list" aria-label="Questions"></nav>
+      <aside class="sidebar" aria-label="Problem selector">
+        <div class="sidebar-head">
+          <span>Problems</span>
+          <span id="problem-count" class="count-chip">0</span>
+        </div>
+        <nav id="list" aria-label="Questions"></nav>
+      </aside>
 
       <section id="statement" aria-labelledby="title">
-        <h2 id="title">Loading questions…</h2>
+        <div class="statement-header">
+          <div>
+            <div class="eyebrow-row">
+              <span id="question-badge" class="question-badge">LOADING</span>
+              <span id="question-status" class="state-chip" hidden></span>
+            </div>
+            <h2 id="title">Loading questions…</h2>
+          </div>
+          <button id="load-sample" type="button" class="btn-outline" hidden>
+            Load Sample 1
+          </button>
+        </div>
+
+        <div id="statement-skeleton" class="skeleton-stack" aria-hidden="true">
+          <div class="skeleton-box h-lg"></div>
+          <div class="skeleton-box h-md"></div>
+          <div class="skeleton-box h-xl"></div>
+        </div>
+
         <div id="details"></div>
-        <button id="retry" type="button" hidden>Try again</button>
+
+        <div id="error-box" class="error-banner" hidden>
+          <p id="error-message"></p>
+          <button id="retry" type="button" class="btn-primary">Try again</button>
+        </div>
       </section>
 
-      <section id="console" aria-label="Code input and output">
-        <label for="input">Your input</label>
+      <section id="console" aria-label="Oracle probe console">
+        <div class="console-head">
+          <div>
+            <span class="console-kicker">BLACK-BOX ORACLE</span>
+            <label for="input">Your Test Input</label>
+          </div>
+          <div class="console-head-actions">
+            <span id="input-stats" class="mono-stat">0 lines · 0 chars</span>
+            <button id="clear-input" type="button" class="btn-mini">Clear</button>
+          </div>
+        </div>
 
         <textarea
           id="input"
           rows="8"
           spellcheck="false"
-          placeholder="Enter your test input..."
+          placeholder="Enter custom test input here, or click 'Load Input' on any sample…"
         ></textarea>
 
-        <div class="row">
-          <button id="run" type="button" disabled>Run</button>
-          <span id="meta">Ctrl + Enter also runs</span>
+        <div class="run-bar">
+          <div class="run-controls">
+            <button id="run" type="button" class="btn-primary" disabled>
+              <span id="run-spinner" class="spinner" hidden aria-hidden="true"></span>
+              <span id="run-label">Run Oracle</span>
+            </button>
+            <span class="shortcut-hint"><kbd>Ctrl</kbd> + <kbd>Enter</kbd></span>
+          </div>
+          <span id="meta" class="meta-pill">Ready</span>
         </div>
 
-        <pre id="output" aria-live="polite">Output appears here.</pre>
+        <div class="output-block">
+          <div class="output-head">
+            <span>Oracle Output</span>
+            <button id="copy-output" type="button" class="btn-mini dark">Copy</button>
+          </div>
+          <pre id="output" aria-live="polite">Output appears here.</pre>
+        </div>
+
+        <div class="history-block">
+          <div class="history-head">
+            <span>Recent Probes <small id="history-count">(0)</small></span>
+            <button id="clear-history" type="button" class="btn-mini" hidden>Clear</button>
+          </div>
+          <div id="history-list" class="history-list">
+            <p class="history-empty">Run inputs on this problem to compare input → output patterns.</p>
+          </div>
+        </div>
       </section>
+    </div>
+  </div>
+
+  <!-- Contest Guide Modal -->
+  <div id="help-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="help-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <span class="card-kicker">REVERSE CODING CHAMPIONSHIP 2027</span>
+          <h3 id="help-title">Contest Guide &amp; Shortcuts</h3>
+        </div>
+        <button id="close-help" type="button" class="btn-mini" aria-label="Close guide">Close</button>
+      </div>
+      <div class="modal-body">
+        <div class="guide-section">
+          <h4>How the Oracle Works</h4>
+          <p>
+            This platform lets you query the official reference output for any valid test input.
+            It validates your input against each problem's constraints and returns the expected output—use it to uncover the hidden transformation rules.
+          </p>
+        </div>
+        <div class="guide-section">
+          <h4>Tips for Pattern Deduction</h4>
+          <ul>
+            <li>Click <strong>Load Input</strong> on any sample test case to verify baseline behavior immediately.</li>
+            <li>Probe boundary cases (0, negative numbers, single element, duplicates) and inspect <strong>Recent Probes</strong> to compare results side-by-side.</li>
+            <li>Drafts and recent probe traces are preserved per question while you switch between problems.</li>
+          </ul>
+        </div>
+        <div class="guide-section">
+          <h4>Keyboard Shortcuts</h4>
+          <div class="shortcut-grid">
+            <div><kbd>Ctrl</kbd> + <kbd>Enter</kbd></div>
+            <span>Run current input against the oracle</span>
+            <div><kbd>Alt</kbd> + <kbd>↑</kbd> / <kbd>↓</kbd></div>
+            <span>Switch to previous / next question</span>
+            <div><kbd>Esc</kbd></div>
+            <span>Close this guide</span>
+          </div>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <span>Hosted by <strong>ACM</strong> &amp; <strong>CoderClub</strong> · 2027</span>
+        <button id="close-help-primary" type="button" class="btn-primary">Back to Arena</button>
+      </div>
     </div>
   </div>
 
