@@ -1,0 +1,119 @@
+"""Problem statements and samples, kept apart from execution logic."""
+
+from app.schemas.response import ProblemInfo
+
+ARRAY = "Line 1: N. Line 2: N space-separated integers."
+BOUNDS = ["1 <= N <= 10000", "-10^9 <= element <= 10^9"]
+STRING = "One line of text (spaces count as characters)."
+LENGTH = ["1 <= length <= 10000", "Printable characters, not only spaces"]
+ONE_INT = "A single integer."
+
+
+def _p(number, input_format, output_format, constraints, samples):
+    return ProblemInfo(
+        id=number,
+        title=f"Question {number}",
+        input_format=input_format,
+        output_format=output_format,
+        constraints=constraints,
+        samples=samples,
+    )
+
+
+METADATA = [
+    # Question 1 - The Last Of Us
+    _p(1, ARRAY, "One integer.", BOUNDS, [
+        {"input": "3\n7 5 13", "output": "5"},
+        {"input": "3\n12 10 14", "output": "8"},
+    ]),
+
+    # Question 2 - Whispering Letters
+    _p(2, STRING, "One integer.", LENGTH, [
+        {"input": "aabc", "output": "6"},
+        {"input": "hello", "output": "7"},
+    ]),
+
+    # Question 3 - Middle Element
+    _p(3, ARRAY, "One integer.", BOUNDS, [
+        {"input": "4\n9 1 7 3", "output": "3"},
+        {"input": "5\n8 2 5 1 9", "output": "5"},
+    ]),
+
+    # Question 4 - Fibonacci Sum
+    _p(4, ONE_INT, "One integer.", ["1 <= N <= 1000"], [
+        {"input": "5", "output": "7"},
+        {"input": "6", "output": "12"},
+    ]),
+
+    # Question 5 - Reverse and Add
+    _p(5, ONE_INT, "One integer.", ["-10^18 <= number <= 10^18"], [
+        {"input": "123", "output": "444"},
+        {"input": "120", "output": "141"},
+    ]),
+
+    # Question 6 - First Non-Repeating Character
+    _p(6, STRING, "The character, or -1 if none.", LENGTH, [
+        {"input": "swiss", "output": "w"},
+        {"input": "aabbc", "output": "c"},
+    ]),
+
+    # Question 7 - Print N Odd Binary Numbers
+    _p(7, ONE_INT, "One binary number per line.", ["1 <= N <= 1000"], [
+        {"input": "3", "output": "1\n11\n101"},
+        {"input": "5", "output": "1\n11\n101\n111\n1001"},
+    ]),
+
+    # Question 8 - String Compression
+    _p(8, STRING, "The compressed string.", LENGTH, [
+        {"input": "aaabbccccd", "output": "a3b2c4d1"},
+        {"input": "abc", "output": "a1b1c1"},
+    ]),
+
+    # Question 9 - Product of Array Except Self
+    _p(9, ARRAY, "N space-separated integers.",
+       ["1 <= N <= 200", "-1000 <= element <= 1000"], [
+        {"input": "4\n1 2 3 4", "output": "24 12 8 6"},
+        {"input": "3\n2 3 4", "output": "12 8 6"},
+    ]),
+
+    # Question 10 - Maximum Sum of K Consecutive Elements
+    _p(10, "Line 1: N K. Line 2: N integers.",
+       "One integer.", BOUNDS + ["1 <= K <= N"], [
+        {"input": "5 2\n1 4 2 9 3", "output": "12"},
+        {"input": "6 3\n2 1 5 1 3 2", "output": "9"},
+    ]),
+
+    # Question 11 - First and Last Occurrence
+    _p(11, "Line 1: N target. Line 2: N sorted integers.",
+       "Two integers, or -1 -1.",
+       BOUNDS + ["Array is sorted ascending"], [
+        {"input": "5 2\n1 2 2 2 3", "output": "1 3"},
+        {"input": "5 5\n1 2 2 2 3", "output": "-1 -1"},
+    ]),
+
+    # Question 12 - Factorial of a Number
+    _p(12, ONE_INT, "One integer.", ["0 <= N <= 1000"], [
+        {"input": "5", "output": "120"},
+        {"input": "0", "output": "1"},
+    ]),
+
+    # Question 13 - Sum of Array Elements
+    _p(13, ARRAY, "One integer.", BOUNDS, [
+        {"input": "5\n10 20 30 40 50", "output": "150"},
+        {"input": "4\n-2 5 7 1", "output": "11"},
+    ]),
+
+    # Question 14 - Diagonal Matrix Traversal
+    _p(14, "Line 1: N. Then N rows of N integers.",
+       "One diagonal per line.",
+       ["1 <= N <= 100", "-10^9 <= element <= 10^9"], [
+        {
+            "input": "3\n1 2 3\n4 5 6\n7 8 9",
+            "output": "3\n2 6\n1 5 9\n4 8\n7",
+        },
+        {
+            "input": "2\n1 2\n3 4",
+            "output": "2\n1 4\n3",
+        },
+    ]),
+]
