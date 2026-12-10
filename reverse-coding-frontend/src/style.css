@@ -518,8 +518,7 @@ button:disabled {
   gap: 8px;
 }
 
-.status-pill,
-.metric-pill {
+.status-pill {
   display: inline-flex;
   align-items: center;
   gap: 7px;

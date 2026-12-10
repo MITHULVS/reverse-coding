@@ -206,7 +206,6 @@ async function load() {
     );
 
     $('statement-skeleton').hidden = true;
-    updateProgress();
     select(problems[0].id);
   } catch (err) {
     $('statement-skeleton').hidden = true;
@@ -215,11 +214,6 @@ async function load() {
     $('error-message').textContent = formatError(err);
     $('error-box').hidden = false;
   }
-}
-
-function updateProgress() {
-  const probedCount = problems.filter((p) => Boolean(results[p.id])).length;
-  $('progress-text').textContent = `${probedCount} / ${problems.length} Probed`;
 }
 
 function updateSidebarDots() {
@@ -452,7 +446,6 @@ async function run() {
     ].slice(0, MAX_HISTORY);
   } finally {
     busy = false;
-    updateProgress();
     updateSidebarDots();
     show();
     renderHistory();
