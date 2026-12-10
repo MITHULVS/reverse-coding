@@ -50,9 +50,24 @@ def parse_string(text: str, max_length: int = MAX_N) -> str:
     return line
 
 
-def parse_matrix(text: str, max_n: int = 100) -> list[list[int]]:
+def parse_matrix(
+    text: str,
+    max_n: int = 100,
+    low: int = 1,
+    high: int = LIMIT,
+) -> list[list[int]]:
     """Parse N followed by N rows of N integers."""
+
     lines = read_lines(text)
+
     size = parse_ints(lines[0], 1, "N", 1, max_n)[0]
-    require(len(lines) == size + 1, f"Expected {size} matrix rows")
-    return [parse_ints(row, size, "row element") for row in lines[1:]]
+
+    require(
+        len(lines) == size + 1,
+        f"Expected {size} matrix rows"
+    )
+
+    return [
+        parse_ints(row, size, "row element", low, high)
+        for row in lines[1:]
+    ]
