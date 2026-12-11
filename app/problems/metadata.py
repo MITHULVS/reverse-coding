@@ -36,9 +36,14 @@ METADATA = [
     ]),
 
     # Question 2 - Whispering Letters
-    _p(2, STRING, "One integer.", LENGTH, [
+    _p(2,
+    "One line containing lowercase English letters (a-z) only.",
+    "One integer: sum of squared character frequencies.",
+    LOWERCASE_STRING,
+    [
         {"input": "aabc", "output": "6"},
         {"input": "hello", "output": "7"},
+        {"input": "aaaa", "output": "16"},
     ]),
 
     # Question 3 - Middle Element
@@ -49,20 +54,21 @@ METADATA = [
 
     # Question 4 - Nth Fibonacci
     _p(4, ONE_INT, "One integer.", ["0 <= N <= 1000"], [
-        {"input": "5", "output": "5"},
-        {"input": "10", "output": "55"},
+        {"input": "5", "output": "3"},
+        {"input": "10", "output": "34"},
     ]),
 
     # Question 5 - Reverse and Add
-    _p(5, ONE_INT, "One integer.", ["-10^18 <= number <= 10^18"], [
+    _p(5, ONE_INT, "One integer.", ["0 <= number <= 10^18"], [
         {"input": "123", "output": "444"},
         {"input": "120", "output": "141"},
     ]),
 
     # Question 6 - First Non-Repeating Character
     _p(6, STRING, "The character, or -1 if none.", LENGTH, [
-        {"input": "swiss", "output": "w"},
-        {"input": "aabbc", "output": "c"},
+        {"input": "swiss", "output": "1"},
+        {"input": "ytiyssti", "output": "-1"},
+        {"input": "aabbc", "output": "4"},
     ]),
 
     # Question 7 - Print N Odd Binary Numbers

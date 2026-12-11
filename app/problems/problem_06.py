@@ -1,24 +1,26 @@
 
-"""First Non-Repeating Character, or -1 if none."""
+"""Find the index of the first non-repeating character."""
 
 from collections import Counter
-from app.validators.parser import parse_string
 
 
-def solve(word: str) -> str:
+def solve(word: str) -> int:
     if not word:
         raise ValueError("Text must not be empty.")
 
     if len(word) > 10000:
         raise ValueError("Text must not exceed 10000 characters.")
 
-    counts = Counter(word)
+    if not word.isascii() or not word.isalpha():
+        raise ValueError("Only English alphabets (a-z, A-Z) are allowed.")
 
-    for char in word:
-        if counts[char] == 1:
-            return char
+    frequency = Counter(word)
 
-    return "-1"
+    for index, char in enumerate(word):
+        if frequency[char] == 1:
+            return index
+
+    return -1
 
 
 def run(text: str) -> str:
@@ -26,15 +28,7 @@ def run(text: str) -> str:
         if text is None or text == "":
             raise ValueError("Text must not be empty.")
 
-        word = parse_string(text)
-
-        if not word:
-            raise ValueError("Text must not be empty.")
-
-        if len(word) > 10000:
-            raise ValueError("Text must not exceed 10000 characters.")
-
-        return solve(word)
+        return str(solve(text))
 
     except ValueError as e:
         return f"Validation error: {e}"

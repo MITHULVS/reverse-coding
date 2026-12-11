@@ -2,15 +2,23 @@
 """Whispering Letters: sum of squared character frequencies."""
 
 from collections import Counter
-from app.validators.parser import parse_string
 
 
 def solve(word: str) -> int:
-    if len(word) < 1:
+    if not word:
         raise ValueError("Text must not be empty.")
 
     if len(word) > 10000:
         raise ValueError("Text must not exceed 10000 characters.")
+
+    if any(char.isspace() for char in word):
+        raise ValueError("Spaces are not allowed.")
+
+    if any(char.isdigit() for char in word):
+        raise ValueError("Numbers are not allowed.")
+
+    if any(not char.isascii() or not char.isalpha() for char in word):
+        raise ValueError("Special characters are not allowed.")
 
     frequency = Counter(word)
 
@@ -22,15 +30,7 @@ def run(text: str) -> str:
         if text is None or text == "":
             raise ValueError("Text must not be empty.")
 
-        word = parse_string(text)
-
-        if len(word) < 1:
-            raise ValueError("Text must not be empty.")
-
-        if len(word) > 10000:
-            raise ValueError("Text must not exceed 10000 characters.")
-
-        return str(solve(word))
+        return str(solve(text))
 
     except ValueError as e:
         return f"Validation error: {e}"

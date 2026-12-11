@@ -1,22 +1,17 @@
 
-"""Reverse and Add while preserving leading zeroes."""
+"""Reverse and Add."""
 
 LIMIT = 10**18
 
 
-def solve(number: str) -> int:
-    value = int(number)
-    sign = -1 if value < 0 else 1
-
-    digits = number.lstrip("-")
-    reversed_number = int(digits[::-1]) * sign
-
-    return value + reversed_number
+def solve(number: int) -> int:
+    reversed_number = int(str(number)[::-1])
+    return number + reversed_number
 
 
 def run(text: str) -> str:
     try:
-        if not text or not text.strip():
+        if text is None or not text.strip():
             raise ValueError("Input must not be empty.")
 
         number = text.strip()
@@ -24,21 +19,27 @@ def run(text: str) -> str:
         if len(number.split()) != 1:
             raise ValueError("Please enter exactly one integer.")
 
+        if number.startswith("-"):
+            raise ValueError("Negative numbers are not allowed.")
+
         if number.startswith("+"):
             number = number[1:]
 
-        digits = number.lstrip("-")
+        if not number or not number.isascii() or not number.isdigit():
+            raise ValueError("Input must be a valid non-negative integer.")
 
-        if not digits.isdigit():
-            raise ValueError("Input must be a valid integer.")
+        value = int(number)
 
-        if len(digits) > 19 or abs(int(number)) > LIMIT:
-            raise ValueError("Number must be between -10^18 and 10^18.")
+        if value > LIMIT:
+            raise ValueError("Number must not exceed 10^18.")
 
-        return str(solve(number))
+        return str(solve(value))
 
     except ValueError as e:
         return f"Validation error: {e}"
+
+    except TypeError:
+        return "Validation error: Invalid input type."
 
     except Exception:
         return "Error: An unexpected error occurred."
