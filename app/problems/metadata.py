@@ -134,7 +134,6 @@ METADATA = [
         "Line 1: N target. Line 2: N integers.",
         "Two space-separated integers.",
         BOUNDS + [
-            "Array can be sorted or unsorted",
             "-10^9 <= target <= 10^9",
             "Only integers are allowed",
         ],
