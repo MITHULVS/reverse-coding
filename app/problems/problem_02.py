@@ -1,47 +1,33 @@
-
-"""Whispering Letters: sum of squared character frequencies."""
+"""Whispering Letters: Sum of squared character frequencies."""
 
 from collections import Counter
-from app.validators.parser import parse_string
+from app.validators.validation import require, InputError
 
 
 def solve(word: str) -> int:
-    if len(word) < 1:
-        raise ValueError("Text must not be empty.")
-
-    if len(word) > 10000:
-        raise ValueError("Text must not exceed 10000 characters.")
-
     frequency = Counter(word)
-
     return sum(count ** 2 for count in frequency.values())
 
 
 def run(text: str) -> str:
-    try:
-        if text is None or text == "":
-            raise ValueError("Text must not be empty.")
+    require(isinstance(text, str), "Input must be a string.")
+    require(bool(text), "Input cannot be empty.")
 
-        word = parse_string(text)
+    word = text.strip()
 
-        if len(word) < 1:
-            raise ValueError("Text must not be empty.")
+    require(
+        bool(word),
+        "Input cannot be empty."
+    )
 
-        if len(word) > 10000:
-            raise ValueError("Text must not exceed 10000 characters.")
+    require(
+        len(word) <= 10000,
+        "Input length must not exceed 10000 characters."
+    )
 
-        return str(solve(word))
+    require(
+        word.isalpha() and word.isascii() and word.islower(),
+        "Only lowercase English letters (a-z) are allowed. No uppercase letters, numbers, special characters, or spaces."
+    )
 
-    except ValueError as e:
-        return f"Validation error: {e}"
-
-    except TypeError:
-        return "Validation error: Invalid input type."
-
-    except Exception:
-        return "Error: An unexpected error occurred."
-
-
-if __name__ == "__main__":
-    user_input = input()
-    print(run(user_input))
+    return str(solve(word))

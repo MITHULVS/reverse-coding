@@ -2,15 +2,11 @@
 """Nth Fibonacci Number using iteration."""
 
 from app.validators.parser import parse_int
+from app.validators.validation import require
+from app.validators.validation import InputError
 
 
 def solve(n: int) -> int:
-    if n < 0:
-        raise ValueError("N must be non-negative.")
-
-    if n > 1000:
-        raise ValueError("N must not exceed 1000.")
-
     a, b = 0, 1
 
     for _ in range(n):
@@ -20,25 +16,20 @@ def solve(n: int) -> int:
 
 
 def run(text: str) -> str:
+    require(isinstance(text, str), "Input must be a string")
+    require(bool(text.strip()), "Input must not be empty.")
+
+    require(
+        len(text.split()) == 1,
+        "Please enter exactly one integer."
+    )
+
     try:
-        if text is None or not text.strip():
-            raise ValueError("Input must not be empty.")
-
-        if len(text.split()) != 1:
-            raise ValueError("Please enter exactly one integer.")
-
         n = parse_int(text, 0, 1000)
+    except (ValueError, TypeError) as e:
+        raise InputError(str(e)) from e
 
-        return str(solve(n))
-
-    except ValueError as e:
-        return f"Validation error: {e}"
-
-    except TypeError:
-        return "Validation error: Invalid input type."
-
-    except Exception:
-        return "Error: An unexpected error occurred."
+    return str(solve(n))
 
 
 if __name__ == "__main__":

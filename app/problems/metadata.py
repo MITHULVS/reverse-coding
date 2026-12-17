@@ -1,3 +1,4 @@
+
 """Problem statements and samples, kept apart from execution logic."""
 
 from app.schemas.response import ProblemInfo
@@ -5,7 +6,7 @@ from app.schemas.response import ProblemInfo
 ARRAY = "Line 1: N. Line 2: N space-separated integers."
 BOUNDS = ["1 <= N <= 10000", "-10^9 <= element <= 10^9"]
 
-STRING = "One line of text (spaces count as characters)."
+STRING = "One line of text."
 LENGTH = ["1 <= length <= 10000", "Printable characters, not only spaces"]
 
 LOWERCASE_STRING = [
@@ -29,14 +30,14 @@ def _p(number, input_format, output_format, constraints, samples):
 
 
 METADATA = [
-    # Question 1 - The Last Of Us
+    # Question 1 - The Last Of Us: Bitwise AND
     _p(1, ARRAY, "One integer.", BOUNDS, [
         {"input": "3\n7 5 13", "output": "5"},
         {"input": "3\n12 10 14", "output": "8"},
     ]),
 
     # Question 2 - Whispering Letters
-    _p(2, STRING, "One integer.", LENGTH, [
+    _p(2, "One line containing lowercase English letters (a-z).", "One integer.", LOWERCASE_STRING, [
         {"input": "aabc", "output": "6"},
         {"input": "hello", "output": "7"},
     ]),
@@ -54,19 +55,29 @@ METADATA = [
     ]),
 
     # Question 5 - Reverse and Add
-    _p(5, ONE_INT, "One integer.", ["-10^18 <= number <= 10^18"], [
+    _p(5, ONE_INT, "One integer.", [
+        "-10^18 <= number <= 10^18"
+    ], [
         {"input": "123", "output": "444"},
         {"input": "120", "output": "141"},
     ]),
 
-    # Question 6 - First Non-Repeating Character
-    _p(6, STRING, "The character, or -1 if none.", LENGTH, [
-        {"input": "swiss", "output": "w"},
-        {"input": "aabbc", "output": "c"},
-    ]),
+    # Question 6 - First Non-Repeating Character Index
+    _p(
+        6,
+        "One line containing lowercase English letters (a-z).",
+        "One integer.",
+        LOWERCASE_STRING,
+        [
+            {"input": "swiss", "output": "1"},
+            {"input": "aabbc", "output": "4"},
+        ],
+    ),
 
     # Question 7 - Print N Odd Binary Numbers
-    _p(7, ONE_INT, "One binary number per line.", ["1 <= N <= 1000"], [
+    _p(7, ONE_INT, "One binary number per line.", [
+        "1 <= N <= 1000"
+    ], [
         {"input": "3", "output": "1\n11\n101"},
         {"input": "5", "output": "1\n11\n101\n111\n1001"},
     ]),
@@ -75,7 +86,7 @@ METADATA = [
     _p(
         8,
         "One line containing a string of lowercase English letters.",
-        "The compressed string.",
+        "One string.",
         LOWERCASE_STRING,
         [
             {"input": "aaabbccccd", "output": "a3b2c4d1"},
@@ -103,7 +114,7 @@ METADATA = [
     _p(
         10,
         ONE_INT,
-        "First N rows of Pascal's Triangle, one row per line.",
+        "Multiple lines of integers.",
         ["1 <= N <= 100"],
         [
             {
@@ -121,7 +132,7 @@ METADATA = [
     _p(
         11,
         "Line 1: N target. Line 2: N integers.",
-        "Two integers: first and last index, or -1 -1.",
+        "Two space-separated integers.",
         BOUNDS + [
             "Array can be sorted or unsorted",
             "-10^9 <= target <= 10^9",
@@ -150,7 +161,7 @@ METADATA = [
     _p(
         14,
         "Line 1: N. Then N rows of N integers.",
-        "One diagonal per line.",
+        "Multiple lines of integers.",
         [
             "1 <= N <= 100",
             "-10^9 <= element <= 10^9",
