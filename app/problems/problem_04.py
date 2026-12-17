@@ -1,49 +1,33 @@
 
-"""Print the last term of the first N Fibonacci terms."""
+"""Nth Fibonacci Number using iteration."""
 
-def solve(n):
-    if not isinstance(n, int):
-        raise TypeError("N must be an integer.")
+from app.validators.parser import parse_int
 
-    if n < 1:
-        raise ValueError("N must be at least 1.")
+
+def solve(n: int) -> int:
+    if n < 0:
+        raise ValueError("N must be non-negative.")
 
     if n > 1000:
         raise ValueError("N must not exceed 1000.")
 
     a, b = 0, 1
 
-    for _ in range(n - 1):
+    for _ in range(n):
         a, b = b, a + b
 
     return a
 
 
-def run(text):
+def run(text: str) -> str:
     try:
-        if text is None:
+        if text is None or not text.strip():
             raise ValueError("Input must not be empty.")
 
-        text = text.strip()
-
-        if not text:
-            raise ValueError("Input must not be empty.")
-
-        parts = text.split()
-
-        if len(parts) != 1:
+        if len(text.split()) != 1:
             raise ValueError("Please enter exactly one integer.")
 
-        try:
-            n = int(parts[0])
-        except ValueError:
-            raise ValueError("Invalid input. Please enter a whole number.")
-
-        if n < 1:
-            raise ValueError("N must be at least 1.")
-
-        if n > 1000:
-            raise ValueError("N must not exceed 1000.")
+        n = parse_int(text, 0, 1000)
 
         return str(solve(n))
 
