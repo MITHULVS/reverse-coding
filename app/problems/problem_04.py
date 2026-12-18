@@ -9,7 +9,7 @@ from app.validators.validation import InputError
 def solve(n: int) -> int:
     a, b = 0, 1
 
-    for _ in range(n):
+    for _ in range(n - 1):
         a, b = b, a + b
 
     return a
@@ -25,7 +25,7 @@ def run(text: str) -> str:
     )
 
     try:
-        n = parse_int(text, 0, 1000)
+        n = parse_int(text, 1, 1000)
     except (ValueError, TypeError) as e:
         raise InputError(str(e)) from e
 
