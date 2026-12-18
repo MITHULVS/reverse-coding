@@ -51,8 +51,8 @@ METADATA = [
 
     # Question 4 - Nth Fibonacci
     _p(4, ONE_INT, "One integer.", ["0 <= N <= 1000"], [
-        {"input": "5", "output": "5"},
-        {"input": "10", "output": "55"},
+        {"input": "5", "output": "3"},
+        {"input": "10", "output": "34"},
     ]),
 
     # Question 5 - Reverse and Add
