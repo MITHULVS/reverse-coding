@@ -5,6 +5,7 @@ from app.schemas.response import ProblemInfo
 
 ARRAY = "Line 1: N. Line 2: N space-separated integers."
 BOUNDS = ["1 <= N <= 10000", "-10^9 <= element <= 10^9"]
+BOUND = ["1 <= N <= 10000", "0 <= element <= 10^9"]
 
 STRING = "One line of text."
 LENGTH = ["1 <= length <= 10000", "Printable characters, not only spaces"]
@@ -31,7 +32,7 @@ def _p(number, input_format, output_format, constraints, samples):
 
 METADATA = [
     # Question 1 - The Last Of Us: Bitwise AND
-    _p(1, ARRAY, "One integer.", BOUNDS, [
+    _p(1, ARRAY, "One integer.", BOUND, [
         {"input": "3\n7 5 13", "output": "5"},
         {"input": "3\n12 10 14", "output": "8"},
     ]),
@@ -56,7 +57,7 @@ METADATA = [
 
     # Question 5 - Reverse and Add
     _p(5, ONE_INT, "One integer.", [
-        "-10^18 <= number <= 10^18"
+        "0 <= number <= 10^18"
     ], [
         {"input": "123", "output": "444"},
         {"input": "120", "output": "141"},
@@ -163,7 +164,7 @@ METADATA = [
         "Multiple lines of integers.",
         [
             "1 <= N <= 100",
-            "-10^9 <= element <= 10^9",
+            "1 <= element <= 10^9",
         ],
         [
             {
