@@ -10,10 +10,7 @@ LIMIT = 10**18
 def solve(number: str) -> int:
     value = int(number)
 
-    sign = -1 if value < 0 else 1
-    digits = number.lstrip("-")
-
-    reversed_number = int(digits[::-1]) * sign
+    reversed_number = int(number[::-1])
 
     return value + reversed_number
 
@@ -32,18 +29,21 @@ def run(text: str) -> str:
     if number.startswith("+"):
         number = number[1:]
 
-    digits = number.lstrip("-")
+    require(
+        not number.startswith("-"),
+        "Negative integers are not allowed."
+    )
 
     require(
-        bool(digits) and digits.isdigit(),
+        bool(number) and number.isdigit(),
         "Input must be a valid integer."
     )
 
     value = int(number)
 
     require(
-        abs(value) <= LIMIT,
-        "Number must be between -10^18 and 10^18."
+        value <= LIMIT,
+        "Number must be between 0 and 10^18."
     )
 
     return str(solve(number))

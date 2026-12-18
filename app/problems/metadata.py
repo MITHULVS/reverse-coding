@@ -76,7 +76,7 @@ METADATA = [
     ),
 
     # Question 7 - Print N Odd Binary Numbers
-    _p(7, ONE_INT, "One binary number per line.", [
+    _p(7, ONE_INT, "One number per line.", [
         "1 <= N <= 1000"
     ], [
         {"input": "3", "output": "1\n11\n101"},
