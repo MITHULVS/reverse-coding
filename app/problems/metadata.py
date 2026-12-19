@@ -97,8 +97,7 @@ METADATA = [
         "N space-separated integers.",
         [
             "1 <= N <= 200",
-            "-1000 <= element <= 1000",
-            "Division is not allowed",
+            "-1000 <= element <= 1000"
         ],
         [
             {"input": "4\n-1 2 3 4", "output": "24 -12 -8 -6"},
