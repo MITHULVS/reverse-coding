@@ -45,12 +45,11 @@ METADATA = [
 
     # Question 3 - Middle Element
     _p(3, ARRAY, "One integer.", BOUNDS, [
-        {"input": "4\n9 1 7 3", "output": "3"},
-        {"input": "5\n8 2 5 1 9", "output": "5"},
+        {"input": "4\n9 1 7 3", "output": "3"}
     ]),
 
     # Question 4 - Nth Fibonacci
-    _p(4, ONE_INT, "One integer.", ["0 <= N <= 1000"], [
+    _p(4, ONE_INT, "One integer.", ["1 <= N <= 1000"], [
         {"input": "5", "output": "3"},
         {"input": "10", "output": "34"},
     ]),
@@ -59,8 +58,7 @@ METADATA = [
     _p(5, ONE_INT, "One integer.", [
         "0 <= number <= 10^18"
     ], [
-        {"input": "123", "output": "444"},
-        {"input": "120", "output": "141"},
+        {"input": "123", "output": "444"}
     ]),
 
     # Question 6 - First Non-Repeating Character Index
@@ -70,8 +68,7 @@ METADATA = [
         "One integer.",
         LOWERCASE_STRING,
         [
-            {"input": "swiss", "output": "1"},
-            {"input": "aabbc", "output": "4"},
+            {"input": "swiss", "output": "1"}
         ],
     ),
 
@@ -79,8 +76,7 @@ METADATA = [
     _p(7, ONE_INT, "One number per line.", [
         "1 <= N <= 1000"
     ], [
-        {"input": "3", "output": "1\n11\n101"},
-        {"input": "5", "output": "1\n11\n101\n111\n1001"},
+        {"input": "3", "output": "1\n11\n101"}
     ]),
 
     # Question 8 - String Compression
@@ -91,7 +87,6 @@ METADATA = [
         LOWERCASE_STRING,
         [
             {"input": "aaabbccccd", "output": "a3b2c4d1"},
-            {"input": "abc", "output": "a1b1c1"},
         ],
     ),
 
@@ -106,9 +101,9 @@ METADATA = [
             "Division is not allowed",
         ],
         [
-            {"input": "4\n1 2 3 4", "output": "24 12 8 6"},
-            {"input": "3\n2 3 4", "output": "12 8 6"},
-        ],
+            {"input": "4\n-1 2 3 4", "output": "24 -12 -8 -6"},
+            {"input": "3\n-2 -3 4", "output": "-12 8 6"},
+        ]
     ),
 
     # Question 10 - Pascal's Triangle
@@ -139,21 +134,19 @@ METADATA = [
             "Only integers are allowed",
         ],
         [
-            {"input": "5 2\n1 2 2 2 3", "output": "1 3"},
-            {"input": "5 4\n1 4 3 5 6", "output": "1 1"},
-            {"input": "5 -7\n1 2 3 4 5", "output": "-1 -1"},
+            {"input": "5 2\n1 2 2 2 3", "output": "1 3"}
         ],
     ),
 
     # Question 12 - Factorial of a Number
     _p(12, ONE_INT, "One integer.", ["0 <= N <= 1000"], [
-        {"input": "5", "output": "120"},
+        {"input": "7", "output": "5040"},
         {"input": "0", "output": "1"},
     ]),
 
     # Question 13 - Sum of Array Elements
     _p(13, ARRAY, "One integer.", BOUNDS, [
-        {"input": "5\n10 20 30 40 50", "output": "150"},
+        {"input": "5\n10 -20 30 40 50", "output": "110"},
         {"input": "4\n-2 5 7 1", "output": "11"},
     ]),
 
